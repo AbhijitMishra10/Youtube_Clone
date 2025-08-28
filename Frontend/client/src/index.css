@@ -1,0 +1,473 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif
+}
+
+body {
+    background-color: #181818;
+    color: #eee;
+    line-height: 1.5;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #181818;
+}
+::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+
+.sidebar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100%;
+    background-color: #202020;
+    padding-top: 60px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow-y: auto;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.5);
+    z-index: 200;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;  
+}
+
+.sidebar li {
+    margin: 0;
+}
+
+
+.sidebar a {
+    display: block;
+    padding: 0.75rem 1rem;
+    color: #fff;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background-color: #333;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+}
+
+.video-page {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+}
+
+.video-player {
+    width: 100%;
+    max-height: 70vh;
+    background: black;
+    margin-bottom: 1rem;
+}
+
+.video-player video {
+    width: 100%;
+    height: auto;
+}
+
+.video-details {
+    margin-bottom: 1rem;
+}
+
+.video-details h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.video-details p {
+    color: #aaa;
+}
+
+.comments-section {
+    margin-top: 2rem;
+}
+
+.comment {
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #333;
+    padding-bottom: 0.5rem;
+}
+
+.comment strong {
+    color: #fff;
+    font-size: 0.9rem;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1.2rem;
+    background-color: #202020;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+nav h1 {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #ff0000;
+    cursor: pointer;
+}
+
+nav h1 a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+}
+
+nav .search-bar {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    margin: 0 2rem;
+}
+
+nav div a, nav div button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    margin-left: 1rem;
+}
+
+nav div a:hover, nav div button:hover {
+    color: #ff0000;
+}
+
+.hamburger {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: white;
+    border: none;
+}
+
+nav input {
+    width: 60%;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 2px 0 0 2px;
+    outline: none;
+    background: #121212;
+    color: white;
+}
+
+nav button {
+    padding: 0.5rem 1rem;
+    border: none;
+    background-color: #313131;
+    color: white;
+    border-radius: 0 2px 2px 0;
+}
+
+nav a, nav p {
+    margin-left: 1rem;
+    font-size: 0.9rem;
+    color: #ddd;
+}
+
+nav a:hover {
+    color: #fff
+}
+
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        align-items: flex-start
+    }
+    nav .search-bar{
+        width: 100%;
+        margin: 0.5rem 0
+    }
+    nav input {
+        width: 80%;
+    }
+}
+
+.channel-banner {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+}
+
+.channel-info {
+    padding: 1rem;
+    background: #202020;
+    border-bottom: 1px solid #333;
+}
+
+.channel-info h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.channel-info p {
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.channel-videos {
+    padding: 1rem;
+}
+
+.channel-videos h3 {
+    margin-bottom: 1rem;
+}
+
+.upload-form {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem
+}
+
+.upload-form input, .upload-form button {
+    padding: 0.5rem;
+    border: none;
+    border-radius: 4px;
+}
+
+.upload-form input {
+    background: #333;
+    color: white;
+}
+
+.upload-form button {
+    background: #ff0000;
+    color: white;
+    cursor: pointer;
+}
+
+.upload-form button:hover {
+    background: #e60000
+}
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+
+.auth-box {
+    background: #202020;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 320px;
+}
+
+.auth-box h2 {
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.auth-box input {
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 4px;
+    background: #333;
+    color: wheat;
+}
+
+.auth-box button {
+    width: 100%;
+    padding: 0.7rem;
+    border: none;
+    background: #ff0000;
+    color: white;
+    border-radius: 4px;
+}
+
+.auth-box button:hover {
+    background: #e60000;
+}
+
+.home-container {
+    padding: 1rem;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.video-card {
+    background: #202020;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.video-card:hover {
+    transform: scale(1.02);
+}
+
+.video-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.video-info {
+    padding: 0.5rem;
+}
+.video-info .meta{
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #aaa;
+}
+
+.video-info h3 {
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+    color: #fff;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.video-info p {
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.action-buttons button {
+    background: #333;
+    border: none;
+    padding: 0.4rem 0.6rem;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.action-buttons button:hover {
+    background: #555;
+}
+
+.subscribe-btn {
+    background: #ff0000;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+.subscribe-btn:hover {
+    background: #e60000;
+}
+
+.comment-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.comment-form input{
+    flex: 1;
+    background: #333;
+    color: #fff;
+}
+
+.comment-form button {
+    background: #ff0000;
+    color: white;
+    cursor: pointer;
+}
+.comment-form button:hover {
+    background: #555;
+}
+
+.search-bar {
+    width: 100%;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 4px;
+    background: #333;
+    color: white;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 4px;
+    background: #333;
+    color: white;
+}
+
+.search-bar button {
+    padding: 0.5rem 1rem;
+    border: none;
+    background: #ff0000;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.search-bar button:hover {
+    background: #e60000;
+}
+
